@@ -1,0 +1,24 @@
+<table>
+  <thead>
+  <tr>
+    <th>ID</th>
+    <th>Name</th>
+    <th>Surname</th>
+    <th></th>
+  </tr>
+  </thead>
+  <tbody>
+    @for (student of students(); track student.id) {
+      <tr>
+        <td>{{ student.id }}</td>
+        <td>{{ student.name }}</td>
+        <td>{{ student.surname }}</td>
+        <td>
+          <button (click)="editStudent(student)">Edit</button>
+          <button (click)="deleteStudent(student.id!)">Delete</button>
+        </td>
+      </tr>
+    }
+  </tbody>
+</table>
+<button (click)="addNewStudent()">Add new student</button>
