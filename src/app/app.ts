@@ -1,10 +1,8 @@
 import { Component } from '@angular/core';
-import {FormsModule} from '@angular/forms';
-import {StudentEditor} from './components/student-editor/student-editor';
-import {TableStudents} from './components/table-students/table-students';
+import { RouterOutlet } from '@angular/router';
 
 @Component({
-  imports: [FormsModule, StudentEditor, TableStudents],
+  imports: [RouterOutlet],
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',

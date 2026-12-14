@@ -1,0 +1,48 @@
+<table mat-table [dataSource]="dataSource" matSort class="mat-shadow-2">
+
+  <ng-container matColumnDef="id">
+    <th mat-header-cell *matHeaderCellDef mat-sort-header> ID </th>
+    <td mat-cell *matCellDef="let element"> {{element.id}} </td>
+  </ng-container>
+
+  <ng-container matColumnDef="fio">
+    <th mat-header-cell *matHeaderCellDef mat-sort-header> Full name </th>
+    <td mat-cell *matCellDef="let element"> {{element.fio}} </td>
+  </ng-container>
+
+  <ng-container matColumnDef="username">
+    <th mat-header-cell *matHeaderCellDef> Username </th>
+    <td mat-cell *matCellDef="let element"> {{element.user?.username}} </td>
+  </ng-container>
+
+  <ng-container matColumnDef="groups">
+    <th mat-header-cell *matHeaderCellDef> Groups </th>
+    <td mat-cell *matCellDef="let element"> {{element.groups.join(', ')}} </td>
+  </ng-container>
+
+  <ng-container matColumnDef="actions">
+    <th mat-header-cell *matHeaderCellDef> Actions </th>
+    <td mat-cell *matCellDef="let element">
+      <button class="sos" matFab extended (click)="editTeacher(element)">Edit</button>
+      <button class="sos" matFab extended (click)="deleteTeacher(element.id!)">Delete</button>
+    </td>
+  </ng-container>
+
+  <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+  <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+
+  <tr class="mat-row" *matNoDataRow>
+    <td class="mat-cell" colspan="5">No teachers yet</td>
+  </tr>
+</table>
+
+<mat-paginator [pageSizeOptions]="[5, 10, 20]"
+               showFirstLastButtons
+               aria-label="Select page of teachers">
+</mat-paginator>
+
+<section>
+  <button matFab extended (click)="addNewTeacher()">
+    Add new teacher
+  </button>
+</section>

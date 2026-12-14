@@ -1,11 +1,7 @@
-export class Student{
-  constructor() {
-    this.id = null;
-    this.name = "";
-    this.surname = "";
-  }
-
-  id: number | null;
-  name: string;
-  surname: string;
+export class Student {
+  id: number | null = null;
+  fio = '';
+  group = '';
+  phoneNumber = '';
+  user = { username: '', password: '' };
 }

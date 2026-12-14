@@ -7,19 +7,25 @@ import {
   MatDialogRef,
   MatDialogTitle
 } from '@angular/material/dialog';
-import { MatFormField, MatInput } from '@angular/material/input';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
 import { MatButton } from '@angular/material/button';
 import { FormsModule } from '@angular/forms';
 import { Student } from '../../../models/student';
 
+export interface StudentDialogData {
+  student: Student | null;
+  isAdmin: boolean;
+}
+
 @Component({
   imports: [
-    MatFormField,
     FormsModule,
+    MatFormFieldModule,
+    MatInputModule,
     MatDialogClose,
     MatDialogTitle,
     MatDialogContent,
-    MatInput,
     MatDialogActions,
     MatButton
   ],
@@ -29,9 +35,29 @@ import { Student } from '../../../models/student';
 })
 export class DialogEditWrapper {
   private dialogRef = inject(MatDialogRef<DialogEditWrapper>);
-  data = inject<Student | null>(MAT_DIALOG_DATA);
+  data = inject<StudentDialogData>(MAT_DIALOG_DATA);
 
-  editingStudent: Student = this.data ? { ...this.data } : new Student();
+  editingStudent: Student = this.data.student
+    ? { ...this.data.student, user: { ...this.data.student.user, password: '' } }
+    : new Student();
+
+  get isNew(): boolean {
+    return !this.data.student;
+  }
+
+  get valid(): boolean {
+    const s = this.editingStudent;
+    if (!s.fio.trim()) {
+      return false;
+    }
+    if (this.data.isAdmin && !s.group.trim()) {
+      return false;
+    }
+    if (this.isNew && (!s.user.username.trim() || !s.user.password)) {
+      return false;
+    }
+    return true;
+  }
 
   onNoClick(): void {
     this.dialogRef.close();

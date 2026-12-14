@@ -1,0 +1,30 @@
+.login-wrapper {
+  display: flex;
+  justify-content: center;
+  padding-top: 8vh;
+  padding-bottom: 32px;
+}
+
+.login-card {
+  width: 360px;
+  padding: 16px;
+}
+
+.login-content {
+  display: flex;
+  flex-direction: column;
+  padding-top: 16px;
+}
+
+.full-width-input {
+  width: 100%;
+}
+
+.error {
+  color: #b3261e;
+  margin: 0;
+}
+
+.link {
+  margin-left: 16px;
+}
